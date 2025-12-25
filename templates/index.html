@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container" style="text-align: center; margin-top: 5rem;">
+    <div class="card" style="background: rgba(255,255,255,0.95); max-width: 800px; margin: 0 auto;">
+        <h1
+            style="font-size: 3rem; margin-bottom: 1rem; background: linear-gradient(to right, #6c5ce7, #a29bfe); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">
+            Student Result Management System
+        </h1>
+        <p style="font-size: 1.2rem; color: #636e72; margin-bottom: 3rem;">
+            Efficiently manage student records, marks, and academic performance with our secure and intuitive platform.
+        </p>
+
+        <div style="display: flex; gap: 1rem; justify-content: center;">
+            <a href="{{ url_for('login') }}" class="btn" style="padding: 1rem 3rem; font-size: 1.1rem;">Login</a>
+            <a href="{{ url_for('register') }}" class="btn btn-secondary"
+                style="padding: 1rem 3rem; font-size: 1.1rem; background: transparent; border: 2px solid #6c5ce7; color: #6c5ce7;">Register</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

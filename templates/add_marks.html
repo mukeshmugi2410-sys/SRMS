@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <h2>Update Marks for {{ student.full_name }}</h2>
+    <p>Roll Number: {{ student.roll_number }}</p>
+
+    <form method="POST">
+        {% for subject in subjects %}
+        <div class="form-group">
+            <label for="subject_{{ subject.id }}">{{ subject.name }} ({{ subject.code }})</label>
+            <input type="number" id="subject_{{ subject.id }}" name="subject_{{ subject.id }}" min="0" max="100"
+                value="{{ existing_marks.get(subject.id, '') }}" required>
+        </div>
+        {% endfor %}
+
+        <button type="submit" class="btn">Save Marks</button>
+        <a href="{{ url_for('teacher_dashboard') }}" class="btn btn-secondary" style="margin-left: 10px;">Cancel</a>
+    </form>
+</div>
+{% endblock %}
